@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Surat Untuk Kamu 💌</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff6f9;
+            color: #4b3740;
+            min-height: 100vh;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            display: flex;
+            gap: 5px;
+
+            padding: 8px;
+
+            background: rgba(255,255,255,0.95);
+
+            border: 1px solid #f1d5df;
+            border-radius: 50px;
+
+            box-shadow: 0 8px 25px rgba(80,40,55,0.1);
+
+            z-index: 100;
+        }
+
+        .navbar a {
+            width: 42px;
+            height: 42px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-decoration: none;
+
+            border-radius: 50%;
+
+            font-size: 18px;
+
+            transition: 0.3s;
+        }
+
+        .navbar a:hover {
+            background: #ffe2eb;
+            transform: translateY(-3px);
+        }
+
+        .navbar a.active {
+            background: #ed91ad;
+        }
+
+        /* HALAMAN */
+
+        .letter-page {
+            min-height: 100vh;
+
+            padding:
+                120px 7%
+                100px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    circle at 20% 20%,
+                    #ffdce8,
+                    transparent 25%
+                );
+        }
+
+        .label {
+            color: #c76f8c;
+
+            font-size: 11px;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+
+            font-size:
+                clamp(40px, 8vw, 60px);
+
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #806a72;
+
+            font-size: 14px;
+
+            margin-bottom: 35px;
+        }
+
+        /* AMPLop */
+
+        .envelope {
+            width: 280px;
+            height: 180px;
+
+            position: relative;
+
+            cursor: pointer;
+
+            margin: 20px 0 35px;
+
+            transition: 0.4s;
+
+            filter:
+                drop-shadow(
+                    0 15px 25px
+                    rgba(180,80,110,0.18)
+                );
+        }
+
+        .envelope:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        .envelope-body {
+            position: absolute;
+
+            inset: 0;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #f3a0b9;
+
+            border-radius: 7px;
+
+            color: white;
+
+            z-index: 1;
+        }
+
+        .envelope-heart {
+            font-size: 45px;
+
+            margin-bottom: 5px;
+        }
+
+        .envelope-body p {
+            font-size: 12px;
+        }
+
+        .envelope-flap {
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 0;
+            height: 0;
+
+            border-left:
+                140px solid transparent;
+
+            border-right:
+                140px solid transparent;
+
+            border-top:
+                100px solid #e987a6;
+
+            z-index: 3;
+        }
+
+        /* SURAT */
+
+        .letter-content {
+            width: 100%;
+            max-width: 700px;
+
+            display: none;
+
+            padding: 40px;
+
+            background: #fffdf8;
+
+            border:
+                1px solid #f0dfe3;
+
+            border-radius: 8px;
+
+            text-align: left;
+
+            box-shadow:
+                0 15px 40px
+                rgba(80,40,55,0.1);
+
+            animation: muncul 0.7s ease;
+        }
+
+        .date {
+            color: #c97a94;
+
+            font-size: 12px;
+
+            margin-bottom: 20px;
+        }
+
+        .letter-content h2 {
+            font-family: Georgia, serif;
+
+            font-size: 30px;
+
+            margin-bottom: 20px;
+        }
+
+        .letter-content p {
+            color: #66535b;
+
+            font-size: 14px;
+
+            line-height: 2;
+
+            margin-bottom: 18px;
+        }
+
+        .signature {
+            text-align: right;
+
+            color: #c76d8b !important;
+
+            font-family: Georgia, serif;
+
+            font-style: italic;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 25px;
+
+            background: #fff0f5;
+
+            color: #a37484;
+
+            text-align: center;
+
+            font-size: 11px;
+        }
+
+        @keyframes muncul {
+
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                top: auto;
+                bottom: 15px;
+            }
+
+            .navbar a {
+                width: 38px;
+                height: 38px;
+
+                font-size: 16px;
+            }
+
+            .letter-content {
+                padding: 25px;
+            }
+
+            .letter-content h2 {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="index.html">
+            🏠
+        </a>
+
+        <a href="gallery.html">
+            📸
+        </a>
+
+        <a href="letter.html"
+           class="active">
+            💌
+        </a>
+
+        <a href="memories.html">
+            🕰️
+        </a>
+
+        <a href="game.html">
+            🎮
+        </a>
+
+        <a href="miss-you.html">
+            🥹
+        </a>
+
+        <a href="surprise.html">
+            🎁
+        </a>
+
+    </nav>
+
+
+    <!-- HALAMAN SURAT -->
+
+    <main class="letter-page">
+
+        <p class="label">
+            SOMETHING FROM MY HEART
+        </p>
+
+        <h1>
+            Ada Surat Untukmu 💌
+        </h1>
+
+        <p class="subtitle">
+            Klik amplopnya kalau kamu berani hehe 🤭
+        </p>
+
+
+        <!-- AMPLOP -->
+
+        <div class="envelope"
+             onclick="openLetter()">
+
+            <div class="envelope-body">
+
+                <div class="envelope-heart">
+                    💗
+                </div>
+
+                <p>
+                    Klik aku
+                </p>
+
+            </div>
+
+            <div class="envelope-flap"></div>
+
+        </div>
+
+
+        <!-- ISI SURAT -->
+
+        <div class="letter-content"
+             id="letter-content">
+
+            <p class="date">
+                Untuk seseorang yang spesial 🤍
+            </p>
+
+            <h2>
+                Hai kamu...
+            </h2>
+
+            <p>
+                Aku sebenarnya nggak terlalu jago
+                merangkai kata-kata. Jadi daripada
+                ngomong langsung dan malah bingung,
+                aku bikin surat kecil ini buat kamu.
+            </p>
+
+            <p>
+                Terima kasih sudah hadir dan menjadi
+                salah satu bagian paling menyenangkan
+                dalam hari-hariku.
+            </p>
+
+            <p>
+                Mungkin aku nggak selalu bisa membuat
+                semuanya sempurna, tapi aku akan selalu
+                berusaha menghargai kamu dan menjaga
+                apa yang kita punya.
+            </p>
+
+            <p>
+                Kalau suatu hari kamu lagi capek,
+                sedih, atau merasa sendirian,
+                ingat kalau ada seseorang yang selalu
+                senang melihat kamu tersenyum.
+            </p>
+
+            <p>
+                Semoga kamu suka website kecil ini.
+                Memang sederhana, tapi aku bikin
+                dengan niat yang nggak sederhana. 💗
+            </p>
+
+            <p class="signature">
+                Dari seseorang yang sayang kamu ♡
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <footer>
+        Made specially for you ♡
+    </footer>
+
+
+    <!-- JS -->
+
+    <script src="./script.js"></script>
+
+</body>
+
+</html>
